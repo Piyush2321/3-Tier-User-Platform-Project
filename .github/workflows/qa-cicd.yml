@@ -378,6 +378,7 @@ jobs:
     name: Docker Build & Push
     needs:
       - client-build
+      - sonarqube #This line shall be removed in final version
     runs-on: ubuntu-latest
 
     steps:
@@ -443,4 +444,12 @@ jobs:
           name: image-trivy-table-report
           path: image-trivy-report.txt
           if-no-files-found: warn 
+
+      - name: Push
+        uses: docker/build-push-action@v7
+        with:
+          push: true
+          tags: |
+            devopsshack/nodejs-app:${{ github.sha }}
+            devopsshack/nodejs-app:latest
 
