@@ -450,6 +450,6 @@ jobs:
         with:
           push: true
           tags: |
-            devopsshack/nodejs-app:${{ github.sha }}
-            devopsshack/nodejs-app:latest
+            piyushplusultra/nodejs-app:${{ github.sha }}
+            piyushplusultra/nodejs-app:latest
 
