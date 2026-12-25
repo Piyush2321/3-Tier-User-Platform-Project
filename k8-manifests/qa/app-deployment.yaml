@@ -17,7 +17,7 @@ spec:
       - name: regcred
       containers:
       - name: nodejs-app
-        image: piyushplusultra/nodejs-app:5470d353ab60c1ec8c46f1009d69b538c980781e
+        image: piyushplusultra/nodejs-app:1867baa6002f3d4e0a9354a2ffd2a799ed93d1f2
         ports:
         - containerPort: 5000
         env:
