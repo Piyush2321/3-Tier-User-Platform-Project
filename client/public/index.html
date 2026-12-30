@@ -3,139 +3,191 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DevOps Shack User Management App</title>
+  <title>User Management</title>
   <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f1f3f6;
+      --text: #18202c;
+      --muted: #5c6675;
+      --border: #e2e6ec;
+      --accent: #2f5d62;
+      --accent-hover: #24484c;
+      --warn-bg: #fdf6e7;
+      --warn-text: #8a5a00;
+      --warn-border: #e8cfa0;
+      --danger-bg: #fdf0f0;
+      --danger-text: #9b2c2c;
+      --danger-border: #eabcbc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f0f4f8;
-      color: #333;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       margin: 0;
       padding: 0;
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
 
     .navbar {
-      background-color: #007bff;
-      padding: 10px 20px;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: white;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     }
 
-    .navbar a {
+    .logo {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .links a {
       text-decoration: none;
-      margin-left: 20px;
-      font-weight: bold;
-      padding: 8px 15px;
-      border-radius: 3px;
-      color: #ffffff;
-      transition: background-color 0.3s ease-in-out;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .navbar a:hover {
-      background-color: rgba(255, 255, 255, 0.1);
+    .links a:hover {
+      background-color: var(--surface-subtle);
+      color: var(--text);
     }
-
-    .home { background-color: #1e90ff; }
-    .youtube { background-color: #ff0000; }
-    .courses { background-color: #ff6347; }
-    .telegram { background-color: #0088cc; }
-    .instagram { background-color: #833ab4; }
 
     .container {
       flex: 1;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 20px;
+      align-items: flex-start;
+      padding: 36px 20px;
     }
 
     .content {
-      background-color: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
       width: 100%;
-      max-width: 800px;
-      animation: fadeIn 1s ease-in-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+      max-width: 780px;
     }
 
     h1 {
-      text-align: center;
-      color: #007bff;
-      margin-bottom: 20px;
-      font-size: 24px;
+      margin: 0 0 24px;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
     }
 
     h2 {
-      color: #555;
-      margin-bottom: 10px;
-      font-size: 20px;
+      margin: 0 0 14px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
     }
 
     .form-container {
-      margin-bottom: 20px;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
     }
 
     .form-group {
-      margin-bottom: 15px;
+      margin-bottom: 14px;
     }
 
     .form-group label {
       display: block;
-      margin-bottom: 5px;
-      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
     }
 
-    .form-group input, .form-group select {
-      width: calc(100% - 20px);
-      padding: 8px;
-      margin-right: 10px;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-    }
-
-    .form-group button {
+    .form-group input,
+    .form-group select {
       width: 100%;
-      background-color: #28a745;
-      color: #fff;
-      border: none;
-      padding: 10px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 16px;
-      transition: background-color 0.3s ease;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--text);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .form-group button:hover {
-      background-color: #218838;
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(47, 93, 98, 0.12);
+    }
+
+    .form-group button,
+    .submit-btn {
+      width: 100%;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: background-color 0.15s ease;
+    }
+
+    .form-group button:hover,
+    .submit-btn:hover {
+      background-color: var(--accent-hover);
     }
 
     .user-list-container {
-      margin-top: 20px;
+      margin-top: 8px;
     }
 
     ul {
       list-style: none;
-      padding-left: 0;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
     }
 
     li {
-      padding: 10px;
-      border-bottom: 1px solid #ddd;
+      padding: 13px 16px;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: background-color 0.3s;
+      gap: 12px;
+      font-size: 14px;
     }
 
     li:last-child {
@@ -143,76 +195,74 @@
     }
 
     li:hover {
-      background-color: #f9f9f9;
+      background-color: var(--surface-subtle);
     }
 
     .buttons-container {
       display: flex;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    .edit, .delete {
-      background-color: transparent;
-      color: #333;
-      border: 2px solid;
-      border-radius: 3px;
-      padding: 5px 10px;
+    .edit,
+    .delete {
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
-      transition: background-color 0.3s, border-color 0.3s;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .edit {
-      border-color: #ffc107;
-      color: #ffc107;
-    }
-
-    .delete {
-      border-color: #dc3545;
-      color: #dc3545;
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
     }
 
     .edit:hover {
-      background-color: #ffc107;
-      color: #fff;
+      background-color: #f7e9c8;
+    }
+
+    .delete {
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
     }
 
     .delete:hover {
-      background-color: #dc3545;
-      color: #fff;
+      background-color: #f8dada;
     }
-
   </style>
 </head>
 <body>
   <div class="navbar">
-    <div class="logo">DevOps Shack</div>
+    <div class="logo">User Directory</div>
     <div class="links">
-      <a href="/" class="home">Home</a>
-      <a href="https://www.youtube.com/@devopsshack/videos" class="youtube" target="_blank" rel="noopener noreferrer">YouTube</a>
-      <a href="https://www.devopsshack.com/" class="courses" target="_blank" rel="noopener noreferrer">Courses</a>
-      <a href="https://t.me/+9roGPjX1YI42Yzdl" class="telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
-      <a href="https://www.instagram.com/devopsshack/" class="instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="/">Users</a>
+      <a href="#addUserForm">Add User</a>
     </div>
   </div>
 
   <div class="container">
     <div class="content">
-      <h1>DevOps Shack User Management App</h1>
+      <h1>User Management</h1>
 
       <!-- Add User Form -->
       <div class="form-container">
         <h2>Add User</h2>
         <form id="addUserForm">
           <div class="form-group">
-            <label for="name">Name:</label>
-            <input type="text" id="name" placeholder="Name" required />
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Full name" required />
           </div>
           <div class="form-group">
-            <label for="email">Email:</label>
-            <input type="email" id="email" placeholder="Email" required />
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="name@company.com" required />
           </div>
           <div class="form-group">
-            <label for="role">Role:</label>
+            <label for="role">Role</label>
             <select id="role" required>
               <option value="User">User</option>
               <option value="Admin">Admin</option>
@@ -226,7 +276,7 @@
 
       <!-- User List -->
       <div class="user-list-container">
-        <h2>User List</h2>
+        <h2>Directory</h2>
         <ul id="userList">
           <!-- User items will be dynamically added here -->
         </ul>
@@ -237,4 +287,3 @@
   <script src="bundle.js"></script>
 </body>
 </html>
-
